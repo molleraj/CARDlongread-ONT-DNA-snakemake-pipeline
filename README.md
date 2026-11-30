@@ -1,2 +1,3 @@
-# NIH CARD TNU/ANG ONT long read DNA processing
+# NIH CARD TNU/ANG ONT Long Read DNA Processing Snakemake Pipeline
+## Introduction
 A quick snakemake pipeline to summarize and automate the long read DNA processing steps we perform before Napu. This snakemake will automate steps from basecalling to somalier site extraction and relate steps needed for sample swap checks, and thus include basecalling (channel subsetting, basecalling chunks of channel POD5s, merging basecalled chunks), filtering (chopper, Q>10 reads), mapping (minimap2 against hg38 or reference of interest), SNV calling (GPU-optimized Parabricks DeepVariant for speed), somalier site extraction, and somalier relate given a folder of somalier extracts from an orthogonal ground truth genotype file.
