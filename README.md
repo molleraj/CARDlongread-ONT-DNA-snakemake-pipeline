@@ -11,6 +11,8 @@ Scripts used in this pipeline are based on those provided in our previously deve
 
 ## Pipeline directory structure
 ```
+├── config/
+│ └── samples.tsv
 ├── config.yaml
 ├── Snakefile
 ├── envs/
