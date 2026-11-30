@@ -18,4 +18,5 @@ Scripts used in this pipeline are based on those provided in our previously deve
     ├── 01c_merge_and_clean_ubams.sh
     ├── 02_filter_map_and_somalier_extract.sh
     ├── 03_parabricks_deepvariant.sh
-    └── 04_somalier_relate.sh```
+    └── 04_somalier_relate.sh
+```
