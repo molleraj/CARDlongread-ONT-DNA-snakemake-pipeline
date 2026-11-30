@@ -1,0 +1,33 @@
+cohort: "/data/CARDPB/data/cohort" # Cohort base directory
+samplesheet: "config/samples.tsv" # Headerless 2-column TSV: SAMPLE\tFLOWCELL
+
+# Reference & Somalier assets
+reference_fasta: "/data/CARDPB/resources/hg38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fa"
+somalier_sites: "/data/mollerabg/somalier/sites.hg38.vcf.gz"
+ground_truth_somalier_dir: "/path/to/ground_truth_somalier_extracts"
+
+# Step 1: Dorado Basecalling & POD5 Channel Subsetting
+dorado:
+  module: "dorado/0.9.6"
+  model_dir: "/fdb/dorado" # Or $DORADO_MODELS on Biowulf
+  model: "dna_r10.4.1_e8.2_400bps_sup@v5.0.0"
+  modifications: "5mCG_5hmCG"
+  num_chunks: 32
+  pod5_conda_env: "envs/pod5_0.3.27_env.yaml"
+
+# Step 2: Chopper Quality Filtering & Minimap2 Alignment
+filtering_mapping:
+  chopper_qscore: 10
+  minimap2_opts: "-ax map-ont -k 17 -y -K 10g --MD --eqx"
+
+# Step 3: Parabricks DeepVariant
+deepvariant:
+  module: "parabricks/4.7.1"
+  partition: "niacard" # Biowulf partition with H200 GPUs
+  gvcf: true           # true -> outputs {sample}.g.vcf.gz with --gvcf; false -> outputs {sample}.vcf.gz
+
+# Step 4: Somalier
+somalier:
+  mamba_init: "/data/mollerabg/mymamba/etc/profile.d/mamba.sh"
+  env_name: "somalier"
+

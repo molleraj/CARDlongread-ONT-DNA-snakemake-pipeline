@@ -1,0 +1,11 @@
+.snakemake/
+slurm-*.out
+*.log
+*.pod5
+*.bam
+*.ubam
+*.bai
+*.vcf.gz
+*.tbi
+*.somalier
+

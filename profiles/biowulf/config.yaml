@@ -1,0 +1,9 @@
+executor: slurm
+jobs: 100
+latency-wait: 60
+rerun-incomplete: true
+default-resources:
+  slurm_partition: "norm"
+  mem_mb: 16000
+  runtime: 240
+
